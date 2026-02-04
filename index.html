@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine? ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #ff758f, #ff4d6d, #590d22);
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 25px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    h1 {
+      margin-bottom: 30px;
+      color: #e63946;
+      font-size: 2.3rem;
+    }
+    .buttons {
+      position: relative;
+      height: 150px;
+    }
+    button {
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.25s ease, font-size 0.25s ease;
+    }
+    #yesBtn {
+      background: #e63946;
+      color: white;
+      z-index: 2;
+    }
+    #noBtn {
+      background: #ccc;
+      color: #333;
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+    #noBtn:hover {
+      animation: shake 0.15s infinite;
+    }
+    @keyframes shake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-3px, 3px); }
+      50% { transform: translate(3px, -3px); }
+      75% { transform: translate(-3px, -3px); }
+      100% { transform: translate(3px, 3px); }
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+
+  <div class="card" id="card">
+    <h1>Will You Be My Valentine MaSonkosi? 💖</h1>
+    <div class="buttons">
+      <button id="yesBtn">Yes 💕</button>
+      <button id="noBtn">No 🙃</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const card = document.getElementById('card');
+
+    let yesScale = 1;
+
+    noBtn.addEventListener('mouseenter', moveNo);
+    noBtn.addEventListener('click', moveNo);
+
+    function moveNo() {
+      const padding = 20;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+
+      yesScale += 0.25;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    })`;
+    }
+
+    yesBtn.addEventListener('click', () => {
+      card.innerHTML = '<h1>MaGwanini wami omuhle 💖</h1><p>Thank you so much for being my Valentine 🥰</p>';
+      startFireworks(true);
+    });
+    });
+
+    /* Simple fireworks animation */
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function startFireworks(intense = false) {
+      const bursts = intense ? 15 : 6;
+      for (let i = 0; i < bursts; i++) {
+        setTimeout(() => {
+          explode(Math.random() * canvas.width, Math.random() * canvas.height * 0.6);
+        }, i * 200);
+      }
+      requestAnimationFrame(update);
+    } {
+      for (let i = 0; i < 6; i++) {
+        explode(Math.random() * canvas.width, Math.random() * canvas.height / 2);
+      }
+      requestAnimationFrame(update);
+    }
+
+    function explode(x, y) {
+      const colors = ['#ff4d6d', '#ffd166', '#4cc9f0', '#c77dff', '#06d6a0'];
+      for (let i = 0; i < 80; i++) {
+        particles.push({
+          x,
+          y,
+          angle: Math.random() * Math.PI * 2,
+          speed: Math.random() * 6 + 2,
+          life: 60,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function update() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        p.x += Math.cos(p.angle) * p.speed;
+        p.y += Math.sin(p.angle) * p.speed;
+        p.life--;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, 3, 3);
+        if (p.life <= 0) particles.splice(i, 1);
+      });
+      if (particles.length > 0) requestAnimationFrame(update);
+    }
+  </script>
+</body>
+</html>
